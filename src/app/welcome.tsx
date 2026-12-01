@@ -83,8 +83,13 @@ export default function Welcome() {
               <View style={styles.markWrap}>
                 <RafiqMark size={20} />
               </View>
-              <Text maxFontSizeMultiplier={1} style={[styles.wordmarkAr, { fontFamily: fonts.ar.bold }]}>رفيق</Text>
-              <Text maxFontSizeMultiplier={1} style={[styles.wordmarkEn, { fontFamily: fonts.en.medium }]}>Rafiq</Text>
+              {/* One script at a time: the name follows the app language; the other script lives on the language button. */}
+              <Text
+                maxFontSizeMultiplier={1}
+                style={[styles.wordmarkName, { fontFamily: f.bold }, lang === 'ar' ? { fontSize: 21 } : { fontSize: 19, letterSpacing: -0.2 }]}
+              >
+                {t('appName')}
+              </Text>
             </View>
           }
           end={
@@ -497,10 +502,9 @@ function WayButton({
 }
 
 const useStyles = makeStyles((colors) => ({
-  wordmark: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
+  wordmark: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   markWrap: { alignSelf: 'center' },
-  wordmarkAr: { fontSize: 22, color: colors.ink },
-  wordmarkEn: { fontSize: 13, color: colors.inkSecondary },
+  wordmarkName: { color: colors.ink, includeFontPadding: false },
   // 36pt tall; hitSlop makes it 44 to the finger.
   langButton: {
     minHeight: 36,
